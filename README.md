@@ -1,4 +1,9 @@
-Great question 👍
+## Using docker for firedrake
+
+
+- First attemp for using firedrake for DPG method
+
+
 
 When you create a container with `docker run`, you define its **configuration**:
 
@@ -109,21 +114,3 @@ docker run --name firedrake \
   --rm firedrakeproject/firedrake-vanilla-default:latest \
   bash -lc "python3 -c 'import firedrake; print(\"Firedrake OK\")' && pip install --no-cache-dir jupyterlab && jupyter lab --ip=0.0.0.0 --no-browser --allow-root --notebook-dir=/work"
 ```
-
-
-
-```bash
-useradd -m -s /bin/bash fd
-chown -R fd:fd /work
-su - fd
-# now just: jupyter lab --ip=0.0.0.0 --no-browser --notebook-dir=/work
-```
-
-# Why your earlier commands failed
-
-* The image you launched doesn’t have a `/home/firedrake/firedrake` venv nor a `firedrake` user, so `. /home/firedrake/firedrake/bin/activate` and `su - firedrake` failed.
-* With the official images you usually **don’t need to activate a venv**—Firedrake is installed in the container’s Python already. ([firedrakeproject.org][1])
-
-If you prefer the “full-fat” image with extra downstream packages, you can use `firedrakeproject/firedrake:latest` on x86\_64; on Apple Silicon use the “vanilla” images. ([firedrakeproject.org][1])
-
-[1]: https://www.firedrakeproject.org/firedrake/install?utm_source=chatgpt.com "Installing Firedrake"
